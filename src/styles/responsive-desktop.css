@@ -1,0 +1,172 @@
+@media (min-width: 960px) {
+  .site-header {
+    height: 78px;
+    padding: 0 clamp(30px, 7.1vw, 112px);
+  }
+
+  .wordmark {
+    gap: 9px;
+    font-size: 19px;
+  }
+
+  .wordmark-icon {
+    width: 31px;
+    height: 31px;
+  }
+
+  .header-right {
+    gap: 28px;
+  }
+
+  .header-cta {
+    padding: 10px 15px;
+    font-size: 12px;
+  }
+
+  .home-page {
+    padding: 0 clamp(30px, 7.1vw, 112px);
+  }
+
+  .hero-section {
+    gap: clamp(44px, 8vw, 120px);
+    min-height: 545px;
+    padding: 58px 0 74px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(48px, 4.7vw, 61px);
+  }
+
+  .hero-description {
+    margin: 20px 0 26px;
+    font-size: 14px;
+  }
+
+  .hero-button {
+    padding: 0 21px;
+  }
+
+  .hero-footnote {
+    margin-top: 24px;
+    font-size: 10px;
+  }
+
+  .hero-visual {
+    height: 392px;
+    margin-right: 10px;
+  }
+
+  .image-label {
+    top: 22px;
+    left: 20px;
+    gap: 7px;
+    padding: 9px 13px;
+    font-size: 10px;
+  }
+
+  .hero-note-card {
+    right: -25px;
+    bottom: 30px;
+    gap: 12px;
+    min-width: 238px;
+    padding: 13px 15px;
+  }
+
+  .note-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .hero-note-card strong {
+    font-size: 11px;
+  }
+
+  .hero-note-card small {
+    font-size: 9px;
+  }
+
+  .hero-index {
+    bottom: -28px;
+    font-size: 10px;
+  }
+
+  .hero-deco {
+    right: 46%;
+    bottom: 62px;
+    font-size: 29px;
+  }
+
+  .how-section {
+    min-height: 170px;
+    gap: 62px;
+    padding: 28px 0;
+  }
+
+  .how-heading h2 {
+    max-width: 290px;
+  }
+
+  .how-step {
+    min-width: 130px;
+  }
+
+  .how-step strong {
+    font-size: 11px;
+  }
+
+  .how-step small {
+    max-width: none;
+    font-size: 9px;
+  }
+
+  .how-connector {
+    width: clamp(18px, 4vw, 53px);
+  }
+
+  .site-footer {
+    padding: 22px 0 28px;
+    font-size: 9px;
+  }
+
+  .flow-page {
+    min-height: calc(100vh - 78px);
+    padding: 30px clamp(30px, 6vw, 80px) 58px;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .category-card {
+    gap: 14px;
+    min-height: 103px;
+    padding: 12px;
+  }
+
+  .category-photo {
+    width: 74px;
+    height: 74px;
+  }
+
+  .category-info strong {
+    font-size: 12px;
+  }
+
+  .category-info small {
+    font-size: 9px;
+  }
+
+  .recipe-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .recipe-card-image {
+    height: 166px;
+  }
+
+  .recipe-detail-grid {
+    gap: 56px;
+  }
+}
