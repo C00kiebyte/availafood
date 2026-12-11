@@ -75,7 +75,6 @@ function App() {
     const trimmed = value.trim().replace(/,$/, "");
     if (!trimmed) return;
 
-    console.log("=============================================");
     const isDuplicate = ingredients.some((ingredient) => ingredientsMatch(ingredient, trimmed));
     if (isDuplicate) return;
 
@@ -145,11 +144,7 @@ function App() {
         onStartOver={startOver}
       />
       {page === "recipes" ? (
-        <RecipeManager
-          onSaveRecipes={saveRecipes}
-          recipes={recipes}
-          storageError={recipeStorageError}
-        />
+        <RecipeManager onSaveRecipes={saveRecipes} recipes={recipes} storageError={recipeStorageError} />
       ) : page === "home" ? (
         <LandingPage onStartCooking={begin} />
       ) : (
