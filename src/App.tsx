@@ -22,7 +22,7 @@ function App() {
   const [page, setPage] = useState<Page>("home");
   const [recipeState, setRecipeState] = useState(() => loadSavedRecipes(defaultRecipes));
   const [step, setStep] = useState<FlowStep>(1);
-  const [categoryId, setCategoryId] = useState<CategoryId>("main");
+  const [categoryId, setCategoryId] = useState<CategoryId>("breakfast");
   const [ingredients, setIngredients] = useState<string[]>([]);
   const [ingredientInput, setIngredientInput] = useState("");
   const [servings, setServings] = useState(2);
