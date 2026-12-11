@@ -52,12 +52,13 @@ const ingredientAliases: Record<string, string> = {
   milkfish: "fish",
 };
 
-const ingredientVariants = Object.entries(ingredientAliases).reduce<
-  Record<string, string[]>
->((variants, [spelling, canonical]) => {
-  variants[canonical] = [...(variants[canonical] ?? []), spelling];
-  return variants;
-}, {});
+const ingredientVariants = Object.entries(ingredientAliases).reduce<Record<string, string[]>>(
+  (variants, [spelling, canonical]) => {
+    variants[canonical] = [...(variants[canonical] ?? []), spelling];
+    return variants;
+  },
+  {},
+);
 
 function cleanIngredient(value: string) {
   return value
@@ -70,9 +71,7 @@ function cleanIngredient(value: string) {
 }
 
 function canonicalIngredient(normalised: string) {
-  return Object.hasOwn(ingredientAliases, normalised)
-    ? ingredientAliases[normalised]
-    : normalised;
+  return Object.hasOwn(ingredientAliases, normalised) ? ingredientAliases[normalised] : normalised;
 }
 
 export function normaliseIngredient(value: string) {
@@ -82,17 +81,13 @@ export function normaliseIngredient(value: string) {
 function ingredientSpellings(value: string) {
   const normalised = cleanIngredient(value);
   const canonical = canonicalIngredient(normalised);
-  const knownSpellings = Object.hasOwn(ingredientVariants, canonical)
-    ? ingredientVariants[canonical]
-    : [];
+  const knownSpellings = Object.hasOwn(ingredientVariants, canonical) ? ingredientVariants[canonical] : [];
 
   return [...new Set([normalised, canonical, ...knownSpellings])];
 }
 
 function editDistance(left: string, right: string) {
-  const matrix = Array.from({ length: left.length + 1 }, () =>
-    Array<number>(right.length + 1).fill(0),
-  );
+  const matrix = Array.from({ length: left.length + 1 }, () => Array<number>(right.length + 1).fill(0));
 
   for (let row = 0; row <= left.length; row += 1) matrix[row][0] = row;
   for (let column = 0; column <= right.length; column += 1) {
@@ -101,24 +96,15 @@ function editDistance(left: string, right: string) {
 
   for (let row = 1; row <= left.length; row += 1) {
     for (let column = 1; column <= right.length; column += 1) {
-      const substitutionCost =
-        left[row - 1] === right[column - 1] ? 0 : 1;
+      const substitutionCost = left[row - 1] === right[column - 1] ? 0 : 1;
       matrix[row][column] = Math.min(
         matrix[row - 1][column] + 1,
         matrix[row][column - 1] + 1,
         matrix[row - 1][column - 1] + substitutionCost,
       );
 
-      if (
-        row > 1 &&
-        column > 1 &&
-        left[row - 1] === right[column - 2] &&
-        left[row - 2] === right[column - 1]
-      ) {
-        matrix[row][column] = Math.min(
-          matrix[row][column],
-          matrix[row - 2][column - 2] + 1,
-        );
+      if (row > 1 && column > 1 && left[row - 1] === right[column - 2] && left[row - 2] === right[column - 1]) {
+        matrix[row][column] = Math.min(matrix[row][column], matrix[row - 2][column - 2] + 1);
       }
     }
   }
@@ -129,6 +115,8 @@ function editDistance(left: string, right: string) {
 export function ingredientsMatch(first: string, second: string) {
   const leftSpellings = ingredientSpellings(first);
   const rightSpellings = ingredientSpellings(second);
+
+  console.log(first, second);
 
   return leftSpellings.some((left) =>
     rightSpellings.some((right) => {
@@ -146,9 +134,6 @@ export function ingredientsMatch(first: string, second: string) {
   );
 }
 
-export function pantryHasIngredient(
-  pantry: readonly string[],
-  ingredient: string,
-) {
+export function pantryHasIngredient(pantry: readonly string[], ingredient: string) {
   return pantry.some((item) => ingredientsMatch(item, ingredient));
 }

@@ -2,14 +2,20 @@ import { ArrowRight, Leaf, RotateCcw } from "lucide-react";
 
 type SiteHeaderProps = {
   isInFlow: boolean;
+  isManagingRecipes: boolean;
   onStartOver: () => void;
   onStartCooking: () => void;
+  onManageRecipes: () => void;
+  onExitRecipeManager: () => void;
 };
 
 export function SiteHeader({
   isInFlow,
+  isManagingRecipes,
   onStartOver,
   onStartCooking,
+  onManageRecipes,
+  onExitRecipeManager,
 }: SiteHeaderProps) {
   return (
     <header className="site-header">
@@ -37,7 +43,19 @@ export function SiteHeader({
             <RotateCcw size={14} />
             Start over
           </button>
+        ) : isManagingRecipes ? (
+          <button
+            className="text-button header-start-over"
+            onClick={onExitRecipeManager}
+            type="button"
+          >
+            Back to home
+          </button>
         ) : (
+          <>
+            <button className="text-button header-manage-recipes" onClick={onManageRecipes} type="button">
+              Manage recipes
+            </button>
           <button
             className="header-cta"
             onClick={onStartCooking}
@@ -45,6 +63,7 @@ export function SiteHeader({
           >
             Find a recipe <ArrowRight size={15} />
           </button>
+          </>
         )}
       </div>
     </header>
